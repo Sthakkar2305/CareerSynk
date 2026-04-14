@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --bg-900: #110d0c;
+  --bg-850: #181211;
+  --bg-800: #221816;
+  --surface: rgba(255, 248, 238, 0.05);
+  --surface-strong: rgba(255, 248, 238, 0.09);
+  --line: rgba(255, 248, 238, 0.12);
+  --text-main: #f8efe5;
+  --text-soft: #d3c2b5;
+  --accent: #d1a15f;
+  --accent-hot: #a33a2f;
+  --accent-glow: #ffbf73;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(163, 58, 47, 0.24), transparent 30%),
+    radial-gradient(circle at top right, rgba(209, 161, 95, 0.18), transparent 30%),
+    linear-gradient(180deg, #120d0c 0%, #1a1210 45%, #0f0a09 100%);
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.brand-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-shell::before,
+.brand-shell::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(120px);
+  z-index: 0;
+}
+
+.brand-shell::before {
+  top: -9rem;
+  left: -7rem;
+  width: 22rem;
+  height: 22rem;
+  background: rgba(163, 58, 47, 0.28);
+}
+
+.brand-shell::after {
+  right: -6rem;
+  bottom: 4rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(209, 161, 95, 0.16);
+}
+
+.brand-panel {
+  background: linear-gradient(180deg, rgba(255, 248, 238, 0.07), rgba(255, 248, 238, 0.03));
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(22px);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.brand-kicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.75rem;
+}
+
+.brand-button-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #f0c68b 42%, var(--accent-hot) 100%);
+  color: #150f0d;
+  box-shadow: 0 16px 40px rgba(163, 58, 47, 0.28);
+}
+
+.brand-button-secondary {
+  background: rgba(255, 248, 238, 0.06);
+  border: 1px solid var(--line);
+  color: var(--text-main);
+}
+
+.brand-grid-line {
+  background-image:
+    linear-gradient(rgba(255, 248, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 248, 238, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
